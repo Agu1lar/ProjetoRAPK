@@ -1,0 +1,215 @@
+╔════════════════════════════════════════════════════════════════════════════════╗
+║                        DOCX ANALYSIS TOOL - EXAMPLE OUTPUT                    ║
+║                                                                                ║
+║    This file shows what output to expect when analyzing your certificate     ║
+║                                                                                ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+
+================================================================================
+1. PAGE DIMENSIONS AND MARGINS
+================================================================================
+
+Section 1:
+  Page Width:     8.50" (21.59 cm) - Standard Letter
+  Page Height:    11.00" (27.94 cm) - Standard Letter
+  Top Margin:     1.00"
+  Bottom Margin:  1.00"
+  Left Margin:    1.00"
+  Right Margin:   1.00"
+
+
+================================================================================
+2. PARAGRAPHS WITH TEXT AND FORMATTING
+================================================================================
+
+Paragraph 1:
+  Text: CERTIFICADO
+  Style: Normal
+  Alignment: Center
+  Formatting (1 run):
+    ├─ Run 1: "CERTIFICADO"
+       Font: Calibri | Size: 28pt | Bold
+
+Paragraph 2:
+  Text: Certificamos que [Name], portador(a) de CPF [CPF], concluiu...
+  Style: Normal
+  Alignment: Left
+  Formatting (3 runs):
+    ├─ Run 1: "Certificamos que "
+       Font: Calibri | Size: 11pt | Regular
+    ├─ Run 2: "[Name]"
+       Font: Calibri | Size: 11pt | Regular
+    ├─ Run 3: ", portador(a) de CPF "
+       Font: Calibri | Size: 11pt | Regular
+  ⚙️  PLACEHOLDERS: ['Name', 'CPF']
+
+Paragraph 3:
+  Text: Data: [Date]
+  Style: Normal
+  Alignment: Right
+  Formatting (2 runs):
+    ├─ Run 1: "Data: "
+       Font: Calibri | Size: 10pt | Regular
+    ├─ Run 2: "[Date]"
+       Font: Calibri | Size: 10pt | Regular
+  ⚙️  PLACEHOLDERS: ['Date']
+
+Summary: 3 non-empty paragraphs
+
+
+================================================================================
+3. TABLES
+================================================================================
+
+Table 1:
+  Dimensions: 2 rows × 2 columns
+  Total Cells: 4
+  Content:
+    [0,0]: Assinado por:
+    [0,1]: Responsável:
+    [1,0]: _______________________
+    [1,1]: _______________________
+           [SignatureName]
+           Formatting: Regular
+
+
+================================================================================
+4. PLACEHOLDERS FOUND
+================================================================================
+
+Total Occurrences: 4
+Unique Placeholders: 3
+
+  ⚙️  [CPF] - 1 occurrence
+  ⚙️  [Date] - 1 occurrence
+  ⚙️  [Name] - 2 occurrences
+  ⚙️  [SignatureName] - 1 occurrence
+
+
+================================================================================
+DOCUMENT SUMMARY
+================================================================================
+
+Total Paragraphs:        10
+Non-empty Paragraphs:    3
+Total Tables:            1
+Total Sections:          1
+Total Placeholders:      4
+Unique Placeholders:     3
+
+================================================================================
+
+
+ABOUT THIS EXAMPLE
+==================
+
+This example shows typical output you'd get when analyzing a certificate document.
+
+Key sections explained:
+
+1. PAGE DIMENSIONS AND MARGINS
+   Shows the physical page size and margins
+   Most documents use standard 8.5"×11" Letter size with 1" margins
+
+2. PARAGRAPHS WITH TEXT AND FORMATTING
+   Lists each paragraph with:
+   - Full text content
+   - Style name (Normal, Heading, etc.)
+   - Alignment (Left, Center, Right, Justified)
+   - Individual text runs showing:
+     * Font name
+     * Font size in points (pt)
+     * Text formatting: Bold, Italic, Underline
+   - Any placeholders found
+
+3. TABLES
+   Shows all tables with:
+   - Dimensions (rows × columns)
+   - Cell content by position [row,column]
+   - Formatting applied to cells
+
+4. PLACEHOLDERS FOUND
+   Lists all template variables like:
+   - [Name] - Person's name
+   - [CPF] - Brazilian taxpayer ID
+   - [Date] - Date field
+   - Custom fields specific to your document
+
+DOCUMENT SUMMARY
+   Statistics about the document:
+   - Total paragraphs (including empty ones)
+   - Non-empty paragraphs (actual content)
+   - Number of tables
+   - Number of sections
+   - Count of placeholders
+
+
+WHAT ARE PLACEHOLDERS?
+======================
+
+Placeholders are template variables enclosed in square brackets [like this].
+
+Common placeholders in certificates:
+  [Name]         - Recipient's name
+  [CPF]          - Brazilian taxpayer ID
+  [Email]        - Email address
+  [Date]         - Certificate date
+  [CertNumber]   - Certificate number
+  [Signature]    - Signature field
+  [Organization] - Organization name
+  [Department]   - Department name
+
+Your certificate document will have its own specific placeholders.
+
+
+HOW TO USE THIS INFORMATION
+=============================
+
+1. IDENTIFY PLACEHOLDERS
+   Know all the template variables that need to be filled
+
+2. MAP YOUR DATA
+   Match your data to each placeholder:
+   - Database field → [Name]
+   - Tax ID field → [CPF]
+   - Current date → [Date]
+   Etc.
+
+3. AUTOMATE GENERATION
+   Use this mapping to automatically generate filled certificates
+
+4. VERIFY STRUCTURE
+   Confirm the document structure matches your expectations
+   Check for any missing fields
+   Verify table layouts
+
+
+NEXT STEPS
+===========
+
+1. Run QUICK_START.py to analyze your actual document
+   Command: python QUICK_START.py
+
+2. Review the output file:
+   ANALYSIS.txt
+
+3. Note all placeholders found
+
+4. Use this information to:
+   - Verify document structure
+   - Map data fields
+   - Automate certificate generation
+   - Create mail merge processes
+
+
+For detailed information, see:
+- README_DOCX_ANALYSIS.md
+- ANALYSIS_GUIDE.md
+- Script comments and documentation
+
+
+Questions?
+===========
+
+Check troubleshooting section in ANALYSIS_GUIDE.md or README_DOCX_ANALYSIS.md

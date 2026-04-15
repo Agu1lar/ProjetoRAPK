@@ -1,0 +1,76 @@
+server {
+    listen 80;
+    server_name your-domain.com;
+
+    # Desabilitar buffering para uploads grandes (PDF)
+    client_max_body_size 100M;
+    proxy_buffering off;
+
+    location / {
+        # Redirecionar para HTTPS em produção
+        # return 301 https://$server_name$request_uri;
+
+        # Proxy para Node.js
+        proxy_pass http://localhost:3000;
+        proxy_http_version 1.1;
+
+        # Headers importantes
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_cache_bypass $http_upgrade;
+
+        # Timeouts
+        proxy_connect_timeout 60s;
+        proxy_send_timeout 60s;
+        proxy_read_timeout 60s;
+    }
+
+    # Cache para endpoints de leitura
+    location ~ ^/api/(companies|certificates/search) {
+        proxy_pass http://localhost:3000;
+
+        # Cache por 5 minutos
+        proxy_cache_valid 200 5m;
+        proxy_cache_key "$scheme$request_method$host$request_uri";
+        add_header X-Cache-Status $upstream_cache_status;
+    }
+
+    # Logs
+    access_log /var/log/nginx/rapk-api-access.log;
+    error_log /var/log/nginx/rapk-api-error.log;
+}
+
+# HTTPS (descomente em produção)
+# server {
+#     listen 443 ssl http2;
+#     server_name your-domain.com;
+#
+#     ssl_certificate /etc/letsencrypt/live/your-domain.com/fullchain.pem;
+#     ssl_certificate_key /etc/letsencrypt/live/your-domain.com/privkey.pem;
+#
+#     client_max_body_size 100M;
+#     proxy_buffering off;
+#
+#     location / {
+#         proxy_pass http://localhost:3000;
+#         proxy_http_version 1.1;
+#         proxy_set_header Upgrade $http_upgrade;
+#         proxy_set_header Connection 'upgrade';
+#         proxy_set_header Host $host;
+#         proxy_set_header X-Real-IP $remote_addr;
+#         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+#         proxy_set_header X-Forwarded-Proto $scheme;
+#         proxy_cache_bypass $http_upgrade;
+#     }
+# }
+
+# Redirecionar HTTP para HTTPS
+# server {
+#     listen 80;
+#     server_name your-domain.com;
+#     return 301 https://$server_name$request_uri;
+# }

@@ -1,0 +1,46 @@
+.idea/
+.qwen/
+*.log
+*.tmp
+*.local
+*.env
+*.env.*
+*.secret
+*.secrets
+
+# Local launch/config files
+start_rapk.local.ps1
+ngrok.yml
+ngrok.local.yml
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Flutter / Android generated output
+ProjetoRAPK-main/.dart_tool/
+ProjetoRAPK-main/build/
+ProjetoRAPK-main/android/.gradle/
+ProjetoRAPK-main/android/app/debug/
+ProjetoRAPK-main/android/app/profile/
+ProjetoRAPK-main/android/app/release/
+
+# Flutter local runtime config
+ProjetoRAPK-main/.env
+ProjetoRAPK-main/.env.*
+ProjetoRAPK-main/runtime.local.json
+ProjetoRAPK-main/lib/config/api_config.local.dart
+
+# File bridge local data
+ProjetoRAPK-main/file_bridge_service/.env
+ProjetoRAPK-main/file_bridge_service/.env.*
+ProjetoRAPK-main/file_bridge_service/logs/
+ProjetoRAPK-main/file_bridge_service/tmp_uploads/
+ProjetoRAPK-main/file_bridge_service/.venv/
+
+# Backend local data
+api-backend/.env
+api-backend/.env.*
+api-backend/data/
+api-backend/node_modules/

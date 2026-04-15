@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  rapk-api:
+    build: .
+    container_name: rapk-api
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DATA_DIR=/data
+    volumes:
+      - rapk-data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  # Nginx (opcional - remova se não usar)
+  # nginx:
+  #   image: nginx:alpine
+  #   container_name: rapk-nginx
+  #   ports:
+  #     - "80:80"
+  #     - "443:443"
+  #   volumes:
+  #     - ./nginx.conf.example:/etc/nginx/conf.d/default.conf:ro
+  #     - rapk-data:/data:ro
+  #   depends_on:
+  #     - rapk-api
+  #   restart: unless-stopped
+
+volumes:
+  rapk-data:
+    driver: local
+
+networks:
+  default:
+    name: rapk-network
