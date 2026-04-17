@@ -44,3 +44,6 @@ api-backend/.env
 api-backend/.env.*
 api-backend/data/
 api-backend/node_modules/
+.aider*
+node_modules/
+aider-env/
