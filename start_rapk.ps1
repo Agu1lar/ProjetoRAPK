@@ -55,6 +55,12 @@ function Get-NgrokPublicUrl {
             $response = Invoke-RestMethod -Uri "http://127.0.0.1:4040/api/tunnels" -Method Get -TimeoutSec 3
             $httpsTunnel = $response.tunnels | Where-Object { $_.public_url -like "https://*" } | Select-Object -First 1
             if ($httpsTunnel) {
+                # Print clearer tunnel details for user and logs
+                $addr = ""
+                if ($httpsTunnel.config -and $httpsTunnel.config.addr) { $addr = $httpsTunnel.config.addr }
+                $proto = $httpsTunnel.proto
+                $name = $httpsTunnel.name
+                Write-Step ("Ngrok tunnel detected -> public_url={0} proto={1} name={2} local_addr={3}" -f $httpsTunnel.public_url, $proto, $name, $addr)
                 return $httpsTunnel.public_url
             }
         } catch {
@@ -124,12 +130,13 @@ if ($FlutterDevice.Trim()) {
 $flutterCommand = $flutterCmdParts -join " "
 
 Write-Host ""
-Write-Host "Bridge PID : $($bridgeProcess.Id)"
+Write-Step "Processos em execução:"
+Write-Host ("  Bridge PID : {0}" -f $($bridgeProcess.Id)) -ForegroundColor Green
 if ($ngrokProcess) {
-    Write-Host "Ngrok PID  : $($ngrokProcess.Id)"
+    Write-Host ("  Ngrok PID  : {0}" -f $($ngrokProcess.Id)) -ForegroundColor Green
 }
-Write-Host "Server URL : $serverUrl"
-Write-Host ""
+Write-Host ("\n  Server URL : {0}\n" -f $serverUrl) -ForegroundColor Yellow
+
 
 if ($SkipFlutter) {
     Write-Step "Execute este comando para abrir o app:"

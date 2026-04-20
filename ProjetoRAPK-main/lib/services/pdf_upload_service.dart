@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 
 class PdfUploadResult {
   const PdfUploadResult({
@@ -31,6 +32,7 @@ abstract final class PdfUploadConfig {
   );
 
   static String serverHostOverride = defaultServerHostOverride;
+  static const String preferencesKey = 'pdf_server_url';
   static const int port = 3000;
   static const String route = '/upload';
   static const String fieldName = 'file';
@@ -46,8 +48,35 @@ class PdfUploadService {
     required String colaborador,
   }) {
     _empresa = empresa.trim().isEmpty ? 'SEM_EMPRESA' : empresa.trim();
-    _colaborador =
-        colaborador.trim().isEmpty ? 'SEM_COLABORADOR' : colaborador.trim();
+    _colaborador = colaborador.trim().isEmpty
+        ? 'SEM_COLABORADOR'
+        : colaborador.trim();
+  }
+
+  static Future<void> loadSavedServerUrl() async {
+    final prefs = await SharedPreferences.getInstance();
+    final saved = prefs.getString(PdfUploadConfig.preferencesKey)?.trim() ?? '';
+    if (saved.isNotEmpty) {
+      PdfUploadConfig.serverHostOverride = saved;
+    }
+  }
+
+  static Future<void> saveServerUrl(String value) async {
+    final prefs = await SharedPreferences.getInstance();
+    final normalized = value.trim();
+    if (normalized.isEmpty) {
+      await prefs.remove(PdfUploadConfig.preferencesKey);
+      PdfUploadConfig.serverHostOverride =
+          PdfUploadConfig.defaultServerHostOverride;
+      return;
+    }
+
+    await prefs.setString(PdfUploadConfig.preferencesKey, normalized);
+    PdfUploadConfig.serverHostOverride = normalized;
+  }
+
+  static String currentServerUrl() {
+    return PdfUploadConfig.serverHostOverride.trim();
   }
 
   static Future<String> _resolveFullUrl() async {
@@ -70,6 +99,15 @@ class PdfUploadService {
     }
 
     return 'http://$host:${PdfUploadConfig.port}${PdfUploadConfig.route}';
+  }
+
+  static Future<String> resolveServerBaseUrl() async {
+    final uploadUrl = await _resolveFullUrl();
+    final uri = Uri.parse(uploadUrl);
+    return uri
+        .replace(path: '', query: null, fragment: null)
+        .toString()
+        .replaceAll(RegExp(r'/$'), '');
   }
 
   static Future<String> _fallbackHost() async {
@@ -140,10 +178,11 @@ class PdfUploadService {
           ),
         );
 
-      final streamedResponse =
-          await request.send().timeout(PdfUploadConfig.timeout);
+      final streamedResponse = await request.send().timeout(
+        PdfUploadConfig.timeout,
+      );
       final responseBody = await streamedResponse.stream.bytesToString();
-      Map<String, dynamic>? payload;
+      Map<String, dynamic> payload;
 
       try {
         payload = jsonDecode(responseBody) as Map<String, dynamic>;
@@ -156,7 +195,7 @@ class PdfUploadService {
         debugPrint('[PdfUpload] Sucesso: ${streamedResponse.statusCode}');
         return PdfUploadResult(
           success: true,
-          message: payload?['message']?.toString() ?? 'Upload com sucesso.',
+          message: payload['message']?.toString() ?? 'Upload com sucesso.',
           statusCode: streamedResponse.statusCode,
           serverUrl: url,
           payload: payload,
@@ -168,7 +207,8 @@ class PdfUploadService {
       );
       return PdfUploadResult(
         success: false,
-        message: payload?['message']?.toString() ??
+        message:
+            payload['message']?.toString() ??
             'Erro no servidor: ${streamedResponse.statusCode}',
         statusCode: streamedResponse.statusCode,
         serverUrl: url,
