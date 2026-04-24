@@ -25,6 +25,53 @@ function Test-CommandExists {
     }
 }
 
+function Get-BasePythonCommand {
+    $candidates = @("py", "python", "python3")
+
+    foreach ($candidate in $candidates) {
+        if (Test-CommandExists $candidate) {
+            return $candidate
+        }
+    }
+
+    throw "Python nao encontrado no PATH. Instale Python 3 e tente novamente."
+}
+
+function Ensure-BridgePython {
+    param(
+        [string]$BridgePath,
+        [string]$VenvPythonPath
+    )
+
+    if (Test-Path $VenvPythonPath) {
+        return $VenvPythonPath
+    }
+
+    $basePython = Get-BasePythonCommand
+    $requirementsPath = Join-Path $BridgePath "requirements.txt"
+
+    Write-Step "Virtualenv nao encontrada. Criando ambiente em $BridgePath\\.venv ..."
+
+    if ($basePython -eq "py") {
+        & $basePython -3 -m venv (Join-Path $BridgePath ".venv") | Out-Null
+    } else {
+        & $basePython -m venv (Join-Path $BridgePath ".venv") | Out-Null
+    }
+
+    if ($LASTEXITCODE -ne 0 -or -not (Test-Path $VenvPythonPath)) {
+        throw "Falha ao criar a virtualenv em '$BridgePath\\.venv'."
+    }
+
+    Write-Step "Instalando dependencias do file bridge..."
+    & $VenvPythonPath -m pip install -r $requirementsPath | Out-Null
+
+    if ($LASTEXITCODE -ne 0) {
+        throw "Falha ao instalar as dependencias de '$requirementsPath'."
+    }
+
+    return $VenvPythonPath
+}
+
 function Wait-ForHealth {
     param(
         [string]$Url,
@@ -94,9 +141,7 @@ $flutterFullPath = Resolve-Path (Join-Path $root $FlutterProjectPath)
 $venvPython = Join-Path $bridgeFullPath ".venv\\Scripts\\python.exe"
 $ngrokProcess = $null
 
-if (-not (Test-Path $venvPython)) {
-    throw "Python da virtualenv nao encontrado em '$venvPython'."
-}
+$venvPython = Ensure-BridgePython -BridgePath $bridgeFullPath -VenvPythonPath $venvPython
 
 if (-not $LocalOnly -and -not (Test-CommandExists $NgrokPath)) {
     throw "Ngrok nao encontrado. Informe o caminho em -NgrokPath ou adicione ao PATH."

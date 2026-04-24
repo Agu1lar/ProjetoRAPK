@@ -2857,16 +2857,26 @@ class PdfService {
     return doc.save();
   }
 
-  /// Texto do conteudo programatico conforme o modelo Word do certificado.
-  static const _certConteudoProgramaticoWord = '''Conteudo do Treinamento:
+  /// Texto do conteúdo programático conforme o modelo Word do certificado.
+  static const _certConteudoProgramaticoWord = '''Conteúdo do Treinamento:
 
-O treinamento, em conformidade com a Norma Regulamentadora (NR-18), abordou os seguintes topicos:
+O treinamento, em conformidade com a Norma Regulamentadora (NR-18), abordou os seguintes tópicos:
 
-- Apresentacao da PEMT: Identificacao das pecas, componentes e funcionamento do equipamento.
-- Procedimentos de Seguranca: Uso correto de Equipamentos de Protecao Individual (EPIs), inspecao pre-operacional e check list de seguranca.
-- Operacao Segura: Manobras, posicionamento da plataforma, limites de carga e altura, e procedimentos em caso de emergencia.
-- Manutencao: Verificacao diaria das condicoes da maquina, incluindo baterias e sistemas eletricos e hidraulicos.
-- Condicoes de Trabalho: Analise dos riscos no local de trabalho, isolamento da area de operacao e interacoes com outros equipamentos.''';
+- Apresentação da PEMT: Identificação das peças, componentes e funcionamento do equipamento.
+- Procedimentos de Segurança: Uso correto de Equipamentos de Proteção Individual (EPIs), inspeção pré-operacional e check-list de segurança.
+- Operação Segura: Manobras, posicionamento da plataforma, limites de carga e altura e procedimentos em caso de emergência.
+- Manutenção: Verificação diária das condições da máquina, incluindo baterias, sistemas elétricos e hidráulicos.
+- Condições de Trabalho: Análise dos riscos no local de trabalho, isolamento da área de operação e interações com outros equipamentos.''';
+
+  static const _certConteudoProgramaticoPtBr = '''Conteúdo do Treinamento:
+
+O treinamento, em conformidade com a Norma Regulamentadora (NR-18), abordou os seguintes tópicos:
+
+- Apresentação da PEMT: Identificação das peças, componentes e funcionamento do equipamento.
+- Procedimentos de Segurança: Uso correto de Equipamentos de Proteção Individual (EPIs), inspeção pré-operacional e check-list de segurança.
+- Operação Segura: Manobras, posicionamento da plataforma, limites de carga e altura, e procedimentos em caso de emergência.
+- Manutenção: Verificação diária das condições da máquina, incluindo baterias e sistemas elétricos e hidráulicos.
+- Condições de Trabalho: Análise dos riscos no local de trabalho, isolamento da área de operação e interações com outros equipamentos.''';
 
   /// Marca: preto, branco, vermelho (logo).
   static final PdfColor _certRed = PdfColor.fromInt(0xFFB71C1C);
@@ -2931,6 +2941,68 @@ O treinamento, em conformidade com a Norma Regulamentadora (NR-18), abordou os s
     return result;
   }
 
+  static String _pdfText(String value) {
+    const replacements = {
+      'Ã': 'Á',
+      'Ã€': 'À',
+      'Ãƒ': 'Ã',
+      'Ã‚': 'Â',
+      'Ã„': 'Ä',
+      'Ã¡': 'á',
+      'Ã ': 'à',
+      'Ã£': 'ã',
+      'Ã¢': 'â',
+      'Ã¤': 'ä',
+      'Ã‰': 'É',
+      'Ãˆ': 'È',
+      'ÃŠ': 'Ê',
+      'Ã‹': 'Ë',
+      'Ã©': 'é',
+      'Ã¨': 'è',
+      'Ãª': 'ê',
+      'Ã«': 'ë',
+      'Ã': 'Í',
+      'ÃŒ': 'Ì',
+      'ÃŽ': 'Î',
+      'Ã': 'Ï',
+      'Ã­': 'í',
+      'Ã¬': 'ì',
+      'Ã®': 'î',
+      'Ã¯': 'ï',
+      'Ã“': 'Ó',
+      'Ã’': 'Ò',
+      'Ã•': 'Õ',
+      'Ã”': 'Ô',
+      'Ã–': 'Ö',
+      'Ã³': 'ó',
+      'Ã²': 'ò',
+      'Ãµ': 'õ',
+      'Ã´': 'ô',
+      'Ã¶': 'ö',
+      'Ãš': 'Ú',
+      'Ã™': 'Ù',
+      'Ã›': 'Û',
+      'Ãœ': 'Ü',
+      'Ãº': 'ú',
+      'Ã¹': 'ù',
+      'Ã»': 'û',
+      'Ã¼': 'ü',
+      'Ã‡': 'Ç',
+      'Ã§': 'ç',
+      'Ã‘': 'Ñ',
+      'Ã±': 'ñ',
+      'Âº': 'º',
+      'Âª': 'ª',
+      'Â°': '°',
+      'Â': '',
+    };
+    var result = value;
+    replacements.forEach((from, to) {
+      result = result.replaceAll(from, to);
+    });
+    return result;
+  }
+
   static pw.Widget _certSignatureBlock({
     pw.MemoryImage? image,
     required String title,
@@ -2950,7 +3022,7 @@ O treinamento, em conformidade com a Norma Regulamentadora (NR-18), abordou os s
         crossAxisAlignment: pw.CrossAxisAlignment.stretch,
         children: [
           pw.Text(
-            _pdfSafe(title),
+            _pdfText(title),
             textAlign: pw.TextAlign.center,
             style: pw.TextStyle(
               fontSize: 9,
@@ -2975,7 +3047,7 @@ O treinamento, em conformidade com a Norma Regulamentadora (NR-18), abordou os s
           pw.Container(height: 1.2, color: a),
           pw.SizedBox(height: 5),
           pw.Text(
-            name.isEmpty ? ' ' : _pdfSafe(name),
+            name.isEmpty ? ' ' : _pdfText(name),
             textAlign: pw.TextAlign.center,
             style: pw.TextStyle(
               fontSize: 8.2,
@@ -2986,7 +3058,7 @@ O treinamento, em conformidade com a Norma Regulamentadora (NR-18), abordou os s
           ),
           pw.SizedBox(height: 2),
           pw.Text(
-            role.isEmpty ? ' ' : _pdfSafe(role),
+            role.isEmpty ? ' ' : _pdfText(role),
             textAlign: pw.TextAlign.center,
             style: pw.TextStyle(
               fontSize: 6.8,
@@ -3065,6 +3137,7 @@ O treinamento, em conformidade com a Norma Regulamentadora (NR-18), abordou os s
     required pw.MemoryImage? coordImg,
     required pw.MemoryImage? partImg,
     required String dataLocalExtenso,
+    required String validadeCertificado,
   }) {
     return pw.Container(
       decoration: pw.BoxDecoration(
@@ -3119,10 +3192,10 @@ O treinamento, em conformidade com a Norma Regulamentadora (NR-18), abordou os s
           ),
           pw.SizedBox(height: 18),
           pw.Text(
-            _pdfSafe(
-              'Conferimos o presente certificado ao ${record.nome}, portador do CPF: ${record.cpf}, '
-              'pela participacao no treinamento em ${record.treinamento}, com carga horaria de ${record.cargaHoraria}, '
-              'realizado no dia ${record.data}, no endereco ${record.endereco}.',
+            _pdfText(
+              'Conferimos o presente certificado a ${record.nome}, portador do CPF: ${record.cpf}, '
+              'pela participação no treinamento em ${record.treinamento}, com carga horária de ${record.cargaHoraria}, '
+              'realizado no dia ${record.data}, no endereço de treinamento ${record.endereco}.',
             ),
             textAlign: pw.TextAlign.justify,
             style: pw.TextStyle(
@@ -3148,7 +3221,7 @@ O treinamento, em conformidade com a Norma Regulamentadora (NR-18), abordou os s
               crossAxisAlignment: pw.CrossAxisAlignment.start,
               children: [
                 pw.Text(
-                  'CONTEUDO PROGRAMATICO',
+                  _pdfText('CONTEÚDO PROGRAMÁTICO'),
                   style: pw.TextStyle(
                     fontSize: 10,
                     fontWeight: pw.FontWeight.bold,
@@ -3157,7 +3230,7 @@ O treinamento, em conformidade com a Norma Regulamentadora (NR-18), abordou os s
                 ),
                 pw.SizedBox(height: 8),
                 pw.Text(
-                  _pdfSafe(_certConteudoProgramaticoWord),
+                  _pdfText(_certConteudoProgramaticoWord),
                   textAlign: pw.TextAlign.justify,
                   style: pw.TextStyle(
                     fontSize: 7.4,
@@ -3170,7 +3243,7 @@ O treinamento, em conformidade com a Norma Regulamentadora (NR-18), abordou os s
           ),
           pw.SizedBox(height: 12),
           pw.Text(
-            _pdfSafe(dataLocalExtenso),
+            _pdfText(dataLocalExtenso),
             textAlign: pw.TextAlign.center,
             style: pw.TextStyle(
               fontSize: 11,
@@ -3187,7 +3260,7 @@ O treinamento, em conformidade com a Norma Regulamentadora (NR-18), abordou os s
           ),
           pw.SizedBox(height: 8),
           pw.Text(
-            'VALIDADE DE 24 MESES',
+            _pdfText(validadeCertificado),
             textAlign: pw.TextAlign.right,
             style: pw.TextStyle(
               fontSize: 10,
@@ -3205,13 +3278,17 @@ O treinamento, em conformidade com a Norma Regulamentadora (NR-18), abordou os s
     required Uint8List instrSig,
     required Uint8List coordSig,
   }) async {
-    final trainingDate = _parseDocumentDate(record.data) ?? record.criadoEm;
+    final generationDate = DateTime.now();
     final validUntil = DateTime(
-      trainingDate.year + 2,
-      trainingDate.month,
-      trainingDate.day,
+      generationDate.year + 2,
+      generationDate.month,
+      generationDate.day,
     );
-    final dataLocalExtenso = _cityDateCertificadoWord(trainingDate);
+    final dataLocalExtenso = _cityDateCertificadoWord(generationDate);
+    final validadeCertificadoPtBr =
+        'VALIDADE DO CERTIFICADO: ATÉ ${_fmt.format(validUntil)}';
+    final validadeCertificado =
+        'VÁLIDO ATÉ ${_fmt.format(validUntil)} (2 ANOS A PARTIR DA EMISSÃO)';
 
     final logoImage = await _tryLoadMemoryImage(_logoAssetPath);
     final cardBackground =
@@ -3281,13 +3358,14 @@ O treinamento, em conformidade com a Norma Regulamentadora (NR-18), abordou os s
           coordImg: coordImg,
           partImg: partImg,
           dataLocalExtenso: dataLocalExtenso,
+          validadeCertificado: validadeCertificadoPtBr,
         ),
       ),
     );
 
     // Página 2: Carteirinha (posicionamento sobre a imagem)
     final validadeCarteira = _fmt.format(validUntil);
-    final emissaoCarteira = _fmt.format(trainingDate);
+    final emissaoCarteira = _fmt.format(generationDate);
 
     mainDoc.addPage(
       pw.Page(
@@ -3330,14 +3408,14 @@ O treinamento, em conformidade com a Norma Regulamentadora (NR-18), abordou os s
   static Future<Uint8List> buildCardOnlyPdf({
     required CertificateRecord record,
   }) async {
-    final trainingDate = _parseDocumentDate(record.data) ?? record.criadoEm;
+    final generationDate = DateTime.now();
     final validUntil = DateTime(
-      trainingDate.year + 2,
-      trainingDate.month,
-      trainingDate.day,
+      generationDate.year + 2,
+      generationDate.month,
+      generationDate.day,
     );
     final validadeCarteira = _fmt.format(validUntil);
-    final emissaoCarteira = _fmt.format(trainingDate);
+    final emissaoCarteira = _fmt.format(generationDate);
     final cardBackground =
         await _tryLoadMemoryImage(
           'assets/images/carteirinha_template_exact.jpg',
@@ -3417,13 +3495,12 @@ O treinamento, em conformidade com a Norma Regulamentadora (NR-18), abordou os s
                 ),
               ),
               child: pw.Row(
-                mainAxisAlignment: pw.MainAxisAlignment.start,
                 crossAxisAlignment: pw.CrossAxisAlignment.center,
                 children: [
                   if (logoImage != null)
                     pw.Container(
-                      width: 150,
-                      height: 42,
+                      width: 170,
+                      height: 50,
                       padding: const pw.EdgeInsets.all(4),
                       decoration: pw.BoxDecoration(
                         color: PdfColors.white,
@@ -3440,6 +3517,32 @@ O treinamento, em conformidade com a Norma Regulamentadora (NR-18), abordou os s
                         fontWeight: pw.FontWeight.bold,
                       ),
                     ),
+                  pw.SizedBox(width: 12),
+                  pw.Expanded(
+                    child: pw.Column(
+                      crossAxisAlignment: pw.CrossAxisAlignment.start,
+                      mainAxisAlignment: pw.MainAxisAlignment.center,
+                      children: [
+                        pw.Text(
+                          _pdfText('CARTEIRINHA DE OPERADOR'),
+                          maxLines: 1,
+                          style: pw.TextStyle(
+                            color: PdfColors.white,
+                            fontSize: 12,
+                            fontWeight: pw.FontWeight.bold,
+                          ),
+                        ),
+                        pw.SizedBox(height: 2),
+                        pw.Text(
+                          _pdfText(title),
+                          style: pw.TextStyle(
+                            color: PdfColors.white,
+                            fontSize: 9,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -3476,28 +3579,57 @@ O treinamento, em conformidade com a Norma Regulamentadora (NR-18), abordou os s
                   record.nome.toUpperCase(),
                   maxLines: 2,
                   style: pw.TextStyle(
-                    fontSize: 20,
+                    fontSize: 19,
                     fontWeight: pw.FontWeight.bold,
                     color: valueColor,
                   ),
                 ),
+                pw.SizedBox(height: 8),
+                pw.Container(
+                  width: double.infinity,
+                  padding: const pw.EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 10,
+                  ),
+                  decoration: pw.BoxDecoration(
+                    color: PdfColor.fromHex('#FFF5F5'),
+                    borderRadius: pw.BorderRadius.circular(8),
+                    border: pw.Border.all(color: PdfColor.fromHex('#FECACA')),
+                  ),
+                  child: _cardField('CPF', record.cpf, brandRed, valueColor),
+                ),
                 pw.SizedBox(height: 12),
                 _cardField(
-                  'FUNCAO',
+                  'FUNÇÃO',
                   record.funcaoColaborador.toUpperCase(),
                   labelColor,
                   valueColor,
                 ),
                 pw.SizedBox(height: 10),
-                _cardField(
-                  'TIPO/GRUPO',
-                  record.tipoGrupo.toUpperCase(),
-                  labelColor,
-                  valueColor,
+                pw.Row(
+                  children: [
+                    pw.Expanded(
+                      child: _cardField(
+                        'EMISSÃO',
+                        emissaoCarteira,
+                        labelColor,
+                        valueColor,
+                      ),
+                    ),
+                    pw.SizedBox(width: 10),
+                    pw.Expanded(
+                      child: _cardField(
+                        'VALIDADE',
+                        validadeCarteira,
+                        labelColor,
+                        valueColor,
+                      ),
+                    ),
+                  ],
                 ),
                 pw.SizedBox(height: 10),
                 _cardField(
-                  'TREINAMENTO',
+                  'Concluiu o treinamento no(s) equipamento(s):',
                   record.treinamento.toUpperCase(),
                   labelColor,
                   valueColor,
@@ -3517,15 +3649,6 @@ O treinamento, em conformidade com a Norma Regulamentadora (NR-18), abordou os s
                         child: _cardField(
                           'EMPRESA',
                           record.empresa.toUpperCase(),
-                          labelColor,
-                          valueColor,
-                        ),
-                      ),
-                      pw.SizedBox(width: 8),
-                      pw.Expanded(
-                        child: _cardField(
-                          'CPF',
-                          record.cpf,
                           labelColor,
                           valueColor,
                         ),
@@ -3555,7 +3678,7 @@ O treinamento, em conformidade com a Norma Regulamentadora (NR-18), abordou os s
                   children: [
                     pw.Expanded(
                       child: _cardField(
-                        'CARGA HORARIA',
+                        'CARGA HORÁRIA',
                         record.cargaHoraria,
                         labelColor,
                         valueColor,
@@ -3564,7 +3687,7 @@ O treinamento, em conformidade com a Norma Regulamentadora (NR-18), abordou os s
                     pw.SizedBox(width: 10),
                     pw.Expanded(
                       child: _cardField(
-                        'ALTURA MAQUINA',
+                        'ALTURA MÁQUINA',
                         record.alturaMaquina,
                         labelColor,
                         valueColor,
@@ -3577,17 +3700,8 @@ O treinamento, em conformidade com a Norma Regulamentadora (NR-18), abordou os s
                   children: [
                     pw.Expanded(
                       child: _cardField(
-                        'EMISSAO',
-                        emissaoCarteira,
-                        labelColor,
-                        valueColor,
-                      ),
-                    ),
-                    pw.SizedBox(width: 10),
-                    pw.Expanded(
-                      child: _cardField(
-                        'VALIDADE',
-                        validadeCarteira,
+                        'TIPO / GRUPO',
+                        record.tipoGrupo.toUpperCase(),
                         labelColor,
                         valueColor,
                       ),
@@ -3596,7 +3710,7 @@ O treinamento, em conformidade com a Norma Regulamentadora (NR-18), abordou os s
                 ),
                 pw.SizedBox(height: 10),
                 _cardField(
-                  'INSTRUTOR RESPONSAVEL',
+                  'INSTRUTOR RESPONSÁVEL',
                   record.nomeInstrutor,
                   labelColor,
                   valueColor,
@@ -3611,7 +3725,9 @@ O treinamento, em conformidade com a Norma Regulamentadora (NR-18), abordou os s
                     border: pw.Border.all(color: PdfColor.fromHex('#FECACA')),
                   ),
                   child: pw.Text(
-                    'Documento válido para identificação de colaborador capacitado conforme treinamento registrado.',
+                    _pdfText(
+                      'Documento válido para identificação de colaborador capacitado conforme treinamento registrado.',
+                    ),
                     style: pw.TextStyle(
                       fontSize: 9.5,
                       color: PdfColor.fromHex('#7F1D1D'),
@@ -3627,16 +3743,12 @@ O treinamento, em conformidade com a Norma Regulamentadora (NR-18), abordou os s
                 ),
                 pw.SizedBox(height: 12),
                 pw.Text(
-                  'Responsavel: ${record.nomeInstrutor}',
+                  _pdfText('Responsável: ${record.nomeInstrutor}'),
                   style: pw.TextStyle(
                     fontSize: 10.5,
                     fontWeight: pw.FontWeight.bold,
                     color: valueColor,
                   ),
-                ),
-                pw.Text(
-                  'Codigo: ${record.cpf}',
-                  style: pw.TextStyle(fontSize: 9.5, color: valueColor),
                 ),
               ],
             ),
@@ -3656,7 +3768,7 @@ O treinamento, em conformidade com a Norma Regulamentadora (NR-18), abordou os s
       crossAxisAlignment: pw.CrossAxisAlignment.start,
       children: [
         pw.Text(
-          label,
+          _pdfText(label),
           style: pw.TextStyle(
             fontSize: 9,
             fontWeight: pw.FontWeight.bold,
@@ -3665,7 +3777,7 @@ O treinamento, em conformidade com a Norma Regulamentadora (NR-18), abordou os s
         ),
         pw.SizedBox(height: 2),
         pw.Text(
-          value,
+          _pdfText(value),
           maxLines: 2,
           style: pw.TextStyle(fontSize: 11, color: valueColor),
         ),
